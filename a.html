@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZARA</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --black: #111;
+    --white: #fff;
+    --gray: #f5f5f5;
+    --border: #ddd;
+    --text: #222;
+    --muted: #777;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: Arial, "Helvetica Neue", sans-serif;
+    background: var(--white);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    width: 100%;
+    display: block;
+}
+/* =========================NAVBAR========================= */
+header {
+    height: 88px;
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 88px;
+    background: rgba(255, 255, 255, .97);
+    border-bottom: 1px solid var(--border);
+    z-index: 9999;
+}
+
+.nav-container {
+    width: 92%;
+    max-width: 1450px;
+    height: 100%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.logo {
+    font-size: 36px;
+    letter-spacing: 8px;
+    font-weight: 400;
+    direction: ltr;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+    font-size: 30px;
+}
+
+.nav-links a {
+    transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links .active {
+    text-decoration: underline;
+}
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 20px;
+    white-space: nowrap;
+}
+/* =========================COLLECTION INTRO========================= */
+.collection-intro {
+    padding: 120px 20px 85px;
+    text-align: center;
+    background: #f7f7f7;
+}
+
+.collection-intro h1 {
+    font-size: 60px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: black;
+    margin-bottom: 12px;
+}
+
+.collection-intro p {
+    font-size: 30px;
+    font-weight: 500;
+    color: black;
+}
+/* =========================SECTIONS========================= */
+.collection-section {
+    padding: 90px 0 110px;
+}
+
+.sport-section,
+.winter-section {
+    background: #f7f7f7;
+}
+
+.container {
+    width: 92%;
+    max-width: 1450px;
+    margin: auto;
+}
+/* =========================SECTION TITLES========================= */
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-heading h2 {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #111;
+    margin-bottom: 8px;
+}
+/* =========================PRODUCTS========================= */
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.product-card {
+    cursor: pointer;
+}
+
+.product-img {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    background: #eee;
+    margin-bottom: 13px;
+}
+
+.product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.product-card:hover img {
+    transform: scale(1.04);
+}
+
+.product-card h3 {
+    font-size: 25px;
+    font-weight: 500;
+    margin-bottom: 3px;
+}
+
+.product-card p {
+    font-size: 18px;
+    color: gray;
+}
+/* =========================FOOTER========================= */
+footer {
+    background: #111;
+    color: #fff;
+}
+
+.footer-content {
+    padding: 60px 20px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.footer-logo {
+    font-size: 38px;
+    letter-spacing: 8px;
+    margin-bottom: 15px;
+}
+
+.social-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.social-links a {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #555;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.social-links a img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.social-links a:hover {
+    background: #fff;
+    color: #111;
+    border-color: #fff;
+    transform: translateY(-4px);
+}
+/* =========================COPYRIGHT========================= */
+.footer-bottom {
+    min-height: 75px;
+    border-top: 1px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+}
+/* =========================TABLET======================== */
+@media (max-width: 1050px) {
+    .products {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-icons {
+        gap: 10px;
+    }
+}
+
+/* =========================MOBILE========================= */
+@media (max-width: 750px) {
+    header {
+        height: 75px;
+    }
+
+    .navbar {
+        height: 75px;
+    }
+
+    .nav-container {
+        width: 94%;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .logo {
+        font-size: 27px;
+    }
+
+    .nav-icons {
+        gap: 10px;
+        font-size: 10px;
+    }
+
+    .collection-intro {
+        padding: 75px 15px 55px;
+    }
+
+    .collection-intro h1 {
+        font-size: 38px;
+        font-weight: 800;
+    }
+
+    .collection-intro p {
+        font-size: 14px;
+    }
+
+    .collection-section {
+        padding: 70px 0 80px;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+        font-weight: 800;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .product-card h3 {
+        font-size: 12px;
+    }
+
+    .product-card p {
+        font-size: 11px;
+    }
+
+    .social-links {
+        flex-wrap: wrap;
+    }
+}
+/* =========================SMALL MOBILE========================= */
+@media (max-width: 430px) {
+    .nav-icons a:first-child {
+        display: none;
+    }
+    .products {
+        gap: 10px;
+    }
+}
+    </style>
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">ZARA</a>
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="#">الحريمي</a></li>
+                <li><a href="aa.html">الرجالي</a></li>
+                <li><a href="nn.html">الأطفالي</a></li>
+                <li><a href="#">العروض</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <a href="#">بحث</a>
+                <a href="z.html">تسجيل الدخول</a>
+                <a href="#">السلة (0)</a>
+            </div>
+        </div>
+    </nav>
+</header>
+<!-- COLLECTION INTRO -->
+<section class="collection-intro">
+    <div class="container">
+        <h1>كولكشن حريمي</h1>
+        <p>أحدث تشكيلات ZARA للنساء</p>
+    </div>
+</section>
+<!-- WOMEN COLLECTION -->
+<section class="collection-section">
+    <div class="container">
+        <div class="section-heading">
+            <h2>الكولكشن الحريمي</h2>
+        </div>
+        <div class="products">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="000.png" alt="فستان أنيق">
+                </div>
+                <h3>فستان أنيق</h3>
+                <p>2,299.00 EGP</p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="222.png" alt="بنطلون جينز حريمي">
+                </div>
+                <h3>بنطلون جينز حريمي</h3>
+                <p>1,899.00 EGP</p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="011.png" alt="قميص حريمي">
+                </div>
+                <h3>قميص حريمي</h3>
+                <p>1,499.00 EGP</p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="012.png" alt="بلوزة كلاسيك">
+                </div>
+                <h3>بلوزة كلاسيك</h3>
+                <p>1,199.00 EGP</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- SPORT COLLECTION -->
+<section class="collection-section sport-section">
+    <div class="container">
+        <div class="section-heading">
+            <h2>SPORT COLLECTION</h2>
+        </div>
+
+        <div class="products">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="555.png" alt="طقم رياضي حريمي">
+                </div>
+                <h3>طقم رياضي حريمي</h3>
+                <p>1,499.00 EGP</p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="w (2).png" alt="ترنج رياضي">
+                </div>
+                <h3>طقم رياضي كلاسيك</h3>
+                <p>1,799.00 EGP</p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="ss.png" alt="طقم جيم">
+                </div>
+                <h3>طقم جيم</h3>
+                <p>1,299.00 EGP</p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="ff.png" alt="شورت رياضي">
+                </div>
+                <h3>شورت رياضي حريمي</h3>
+                <p>799.00 EGP</p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="u.png" alt="تيشيرت رياضي">
+                </div>
+                <h3>تيشيرت رياضي حريمي</h3>
+                <p>699.00 EGP</p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="m.png" alt="ترنج شتوي">
+                </div>
+                <h3>ترنج رياضي شتوي</h3>
+                <p>1,999.00 EGP</p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="l.png" alt="طقم جيم شتوي">
+                </div>
+                <h3>طقم جيم شتوي</h3>
+                <p>2,299.00 EGP</p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="h.png" alt="كروب توب رياضي">
+                </div>
+                <h3>كروب توب رياضي</h3>
+                <p>799.00 EGP</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- CASUAL COLLECTION -->
+<section class="collection-section">
+    <div class="container">
+        <div class="section-heading">
+            <h2>CASUAL COLLECTION</h2>
+        </div>
+
+        <div class="products">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="n.png" alt="هودي حريمي">
+                </div>
+                <h3>هودي حريمي</h3>
+                <p>1,199.00 EGP</p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="v.png" alt="سويت شيرت حريمي">
+                </div>
+                <h3>سويت شيرت حريمي</h3>
+                <p>1,299.00 EGP</p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="b.png" alt="بنطلون واسع">
+                </div>
+                <h3>بنطلون واسع</h3>
+                <p>999.00 EGP</p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="111 (2).png" alt="تيشيرت كاجوال">
+                </div>
+                <h3>تيشيرت كاجوال</h3>
+                <p>699.00 EGP</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- WINTER COLLECTION -->
+<section class="collection-section winter-section">
+    <div class="container">
+        <div class="section-heading">
+            <h2>WINTER COLLECTION</h2>
+        </div>
+
+        <div class="products">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="i.jpg" alt="بلوفر شتوي">
+                </div>
+                <h3>بلوفر صوف</h3>
+                <p>2,499.00 EGP</p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="j.png" alt="جاكيت جينز">
+                </div>
+                <h3>جاكيت جينز حريمي</h3>
+                <p>2,899.00 EGP</p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="d.png" alt="فستان شتوي">
+                </div>
+                <h3>فستان صوف</h3>
+                <p>1,499.00 EGP</p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="c.png" alt="معطف كلاسيك">
+                </div>
+                <h3>معطف كلاسيك حريمي</h3>
+                <p>3,299.00 EGP</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- SHOES & ACCESSORIES -->
+<section class="collection-section">
+    <div class="container">
+        <div class="section-heading">
+            <h2>SHOES & ACCESSORIES</h2>
+        </div>
+
+        <div class="products">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="666.png" alt="كوتش رياضي">
+                </div>
+                <h3>كوتش رياضي حريمي</h3>
+                <p>1,899.00 EGP</p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="222.jpg" alt="كوتش كاجوال">
+                </div>
+                <h3>كوتش كاجوال</h3>
+                <p>1,699.00 EGP</p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="z.png" alt="شنطة حريمي">
+                </div>
+                <h3>شنطة حريمي</h3>
+                <p>1,499.00 EGP</p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="120.jpg" alt="كاب حريمي">
+                </div>
+                <h3>كاب حريمي</h3>
+                <p>499.00 EGP</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- FOOTER -->
+<footer>
+    <section class="footer-content">
+        <div class="footer-logo">ZARA</div>
+        <h1>زور صفحتنا</h1>
+        <nav class="social-links">
+            <a href="https://www.facebook.com/share/1DWFRDcRob/"><img src="f.png" alt="Facebook"></a>
+            <a href="https://www.instagram.com/zara?igsi=MTQ4NTQ1YWtiaGJhZA=="><img src="i.png" alt="Instagram"></a>
+            <a href="https://x.com/ZARA"><img src="x.png" alt="X"></a>
+            <a href="https://www.tiktok.com/@zara?_r=1&_t=ZS-9972Yt4SnUA"><img src="t.png" alt="TikTok"></a>
+        </nav>
+    </section>
+
+    <section class="footer-bottom">
+        <p>© 2026 ZARA — جميع الحقوق محفوظة</p>
+    </section>
+</footer>
+<script src="j.js"></script>
+</body>
+</html>
