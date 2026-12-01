@@ -23,6 +23,7 @@ body {
     color: var(--black);
     background: var(--white);
     line-height: 1.6;
+    overflow-x: hidden;
 }
 
 a {
@@ -34,13 +35,14 @@ img {
     width: 100%;
     display: block;
 }
-/* =========================CONTAINER========================= */
+
 .container {
     width: 92%;
     max-width: 1450px;
     margin: auto;
 }
-/* =========================NAVBAR ثابتة========================= */
+
+/* ================= NAVBAR ================= */
 .site-header {
     height: 88px;
 }
@@ -64,115 +66,104 @@ img {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 30px;
+    gap: 20px;
 }
 
 .logo {
-    font-size: 36px;
-    letter-spacing: 8px;
+    font-size: 32px;
+    letter-spacing: 6px;
     font-weight: 400;
     direction: ltr;
+    flex-shrink: 0;
 }
 
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 30px;
+    gap: 22px;
     list-style: none;
-    font-size: 13px;
+    font-size: 17px;
+    white-space: nowrap;
 }
 
-.nav-links a {
-    transition: .3s;
-}
-
-.nav-links a:hover,
-.nav-links .active {
+.nav-links a:hover {
     text-decoration: underline;
 }
 
 .nav-icons {
     display: flex;
     align-items: center;
-    gap: 20px;
-    font-size: 20px;
+    gap: 14px;
+    font-size: 14px;
     white-space: nowrap;
 }
-/* =========================HERO========================= */
 
+/* ================= HERO ================= */
 .hero {
     width: 100%;
-    height: 500px;
     overflow: hidden;
-    position: relative;
 }
 
 .hero-content {
-    width: 85%;
-    height: 85%;
+    width: 92%;
+    max-width: 1450px;
+    margin: 20px auto 0;
     text-align: center;
-    position: relative;
-    left: 150px;
-    top: 100px;
-    padding: 0;
 }
+
 .hero-content img {
     width: 100%;
-    height: 100%;
+    height: auto;
+    max-height: 520px;
     object-fit: cover;
     border-radius: 10px;
-    text-align: center;
-    position: relative;
-    right: 50px;
 }
+
 .btn {
     display: inline-block;
     padding: 14px 45px;
     border: 1px solid white;
     font-size: 13px;
     transition: .3s;
-    text-align: center;
-    position: relative;
-    bottom: 230px;
-    left: 7%;
-    transform: translateX(-50%);
     color: white;
-    text-decoration: none;
 }
 
 .btn:hover {
     background: black;
     color: white;
 }
-/* =========================COLLECTION========================= */
+
+/* ================= COLLECTION ================= */
 .collection {
-    padding: 110px 0 0;
+    padding: 80px 0 0;
 }
-/* =========================TITLES========================= */
+
 .section-heading {
     text-align: center;
-    margin-bottom: 55px;
+    margin-bottom: 40px;
+    padding: 0 10px;
 }
 
 .section-heading h2 {
     color: grey;
-    font-size: 50px;
-    letter-spacing: 4px;
+    font-size: clamp(18px, 4vw, 32px);
+    letter-spacing: 3px;
     margin-bottom: 8px;
 }
 
 .section-heading h1 {
     color: black;
-    font-size: 100px;
+    font-size: clamp(28px, 7vw, 56px);
     font-weight: 400;
     margin-bottom: 10px;
+    line-height: 1.3;
 }
-/* =========================PRODUCTS========================= */
+
+/* ================= PRODUCTS ================= */
 .products {
     display: grid;
-    grid-template-columns:
-        repeat(4, 1fr);
-    gap: 28px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
 }
 
 .product-card {
@@ -184,12 +175,10 @@ img {
     overflow: hidden;
     aspect-ratio: 3 / 4;
     background: var(--gray);
-    margin-bottom: 14px;
+    margin-bottom: 12px;
 }
 
 .product-img img {
-    padding: 0;
-    margin: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -201,7 +190,7 @@ img {
 }
 
 .product-card p {
-    font-size: 25px;
+    font-size: 16px;
     color: #555;
 }
 
@@ -209,34 +198,36 @@ img {
     position: absolute;
     top: 14px;
     right: 14px;
-    background: 111;
+    background: #111;
     color: white;
     padding: 7px 12px;
-    font-size: 10px;
+    font-size: 11px;
 }
-/* =========================KIDS========================= */
+
+/* ================= KIDS ================= */
 .kids-section {
-    margin-top: 130px;
-    padding: 100px 0 120px;
+    margin-top: 80px;
+    padding: 70px 0 80px;
     background: #f7f7f7;
 }
 
 .kids-section .product-img {
     background: white;
 }
-/* =========================SALE========================= */
+
+/* ================= SALE ================= */
 .promo-banner {
-    margin-top: 120px;
-    padding: 110px 20px;
+    margin-top: 80px;
+    padding: 80px 20px;
     background: #111;
     color: white;
     text-align: center;
 }
 
 .promo-banner h2 {
-    font-size: 55px;
+    font-size: clamp(28px, 6vw, 55px);
     font-weight: 300;
-    letter-spacing: 6px;
+    letter-spacing: 4px;
     margin-bottom: 15px;
 }
 
@@ -245,9 +236,10 @@ img {
     font-size: 15px;
     margin-bottom: 35px;
 }
-/* =========================SIZE GUIDE========================= */
+
+/* ================= SIZE GUIDE ================= */
 .size-guide {
-    padding: 120px 0;
+    padding: 80px 0;
 }
 
 .size-guide table {
@@ -260,7 +252,7 @@ img {
 
 .size-guide th,
 .size-guide td {
-    padding: 18px;
+    padding: 16px;
     border-bottom: 1px solid var(--border);
 }
 
@@ -273,23 +265,28 @@ img {
 .size-guide tr:hover td {
     background: #f7f7f7;
 }
-/* =========================NEWSLETTER========================= */
+
+/* ================= NEWSLETTER ================= */
 .newsletter {
     background: #f4f4f4;
-    padding: 90px 20px;
+    padding: 70px 20px;
     text-align: center;
 }
 
 .newsletter h2 {
-    font-size: 32px;
+    font-size: 24px;
     font-weight: 400;
     margin-bottom: 10px;
+}
+
+.newsletter h1 {
+    font-size: clamp(22px, 5vw, 32px);
 }
 
 .newsletter-form {
     width: 550px;
     max-width: 100%;
-    margin: 35px auto 0;
+    margin: 30px auto 0;
     display: flex;
 }
 
@@ -314,28 +311,32 @@ img {
 .newsletter-form button:hover {
     background: #444;
 }
-/* =========================FOOTER========================= */
+
+/* ================= FOOTER ================= */
 footer {
     background: #111;
     color: white;
-    margin-top: 0;
 }
 
 .footer-main {
     display: grid;
-    grid-template-columns:
-        2fr 1fr 1fr 1fr;
-    gap: 70px;
-    padding-top: 85px;
-    padding-bottom: 70px;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 50px;
+    padding-top: 70px;
+    padding-bottom: 60px;
 }
 
 .footer-brand h2 {
-    font-size: 38px;
+    font-size: 32px;
     font-weight: 400;
     letter-spacing: 8px;
     direction: ltr;
     margin-bottom: 20px;
+}
+
+.footer-brand h1 {
+    font-size: 18px;
+    font-weight: 400;
 }
 
 .social-links {
@@ -354,9 +355,13 @@ footer {
     border: 1px solid #555;
     border-radius: 50%;
     color: #fff;
-    font-size: 18px;
-    font-weight: bold;
     transition: 0.3s;
+}
+
+.social-links a img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
 }
 
 .social-links a:hover {
@@ -380,7 +385,7 @@ footer {
 
 .footer-links a {
     color: #aaa;
-    font-size: 12px;
+    font-size: 13px;
     transition: .3s;
 }
 
@@ -402,7 +407,12 @@ footer {
     color: #777;
     font-size: 11px;
 }
-/* =========================BACK TOP========================= */
+
+.footer-bottom h2 {
+    font-size: 12px;
+    font-weight: 400;
+}
+
 .back-top {
     position: fixed;
     bottom: 25px;
@@ -422,179 +432,135 @@ footer {
 .back-top:hover {
     background: #444;
 }
-/* =========================LAPTOP========================= */
+
+/* ================= LAPTOP ================= */
 @media (max-width: 1100px) {
-
-    .nav-links {
-        gap: 18px;
-    }
-
-    .nav-icons {
-        gap: 10px;
-    }
-
-    .hero-content h1 {
-        font-size: 52px;
-    }
-
     .products {
-        grid-template-columns:
-            repeat(3, 1fr);
+        grid-template-columns: repeat(3, 1fr);
     }
-
     .footer-main {
-        grid-template-columns:
-            repeat(2, 1fr);
+        grid-template-columns: repeat(2, 1fr);
     }
 }
-/* =========================TABLET========================= */
+
+/* ================= TABLET ================= */
 @media (max-width: 800px) {
-
-    .nav-container {
-        gap: 15px;
+    .nav-links {
+        font-size: 14px;
+        gap: 14px;
     }
-
-    .logo {
-        font-size: 28px;
-        letter-spacing: 5px;
-    }
-
     .nav-icons {
-        font-size: 11px;
-        gap: 10px;
+        font-size: 12px;
+        gap: 8px;
     }
-
-    .hero {
-        min-height: 580px;
+    .logo {
+        font-size: 26px;
     }
-
-    .hero-content {
-        padding: 50px 6%;
-    }
-
-    .hero-content h1 {
-        font-size: 42px;
-    }
-
     .products {
-        grid-template-columns:
-            repeat(2, 1fr);
-        gap: 18px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
     }
-
-    .section-heading h2 {
-        font-size: 30px;
-    }
-
     .size-guide {
         overflow-x: auto;
+        padding: 60px 10px;
     }
-
     .size-guide table {
         width: 100%;
-        min-width: 600px;
+        min-width: 500px;
     }
 }
-/* =========================MOBILE========================= */
-@media (max-width: 500px) {
 
-    .site-header,
-    .navbar {
-        height: 75px;
+/* ================= MOBILE - ================= */
+@media (max-width: 600px) {
+    .site-header, .navbar {
+        height: auto;
+        min-height: 75px;
     }
-
     .navbar {
-        height: 75px;
-    }
-
-    .nav-container {
-        flex-wrap: wrap;
         padding: 10px 0;
     }
-
-    .logo {
-        font-size: 25px;
+    .nav-container {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        padding: 5px 0;
     }
-
+    .logo {
+        font-size: 28px;
+        width: 100%;
+        text-align: center;
+    }
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        gap: 12px;
+        font-size: 14px;
+        flex-wrap: wrap;
+        order: 3;
+    }
     .nav-icons {
         width: 100%;
         justify-content: center;
+        font-size: 12px;
+        order: 2;
     }
-
-    .hero {
-        min-height: 500px;
+    .site-header {
+        height: 130px;
     }
-
     .hero-content {
-        padding: 40px 5%;
+        margin-top: 10px;
     }
-
-    .hero-content h1 {
-        font-size: 34px;
+    .hero-content img {
+        max-height: 320px;
     }
-
-    .hero-content p {
-        font-size: 14px;
-    }
-
     .collection {
-        padding-top: 75px;
+        padding-top: 50px;
     }
-
     .products {
-        grid-template-columns:
-            repeat(2, 1fr);
+        grid-template-columns: repeat(2, 1fr);
         gap: 12px;
     }
-
-    .product-card h3 {
-        font-size: 12px;
-    }
-
     .product-card p {
-        font-size: 11px;
+        font-size: 13px;
     }
-
     .promo-banner {
-        padding: 75px 15px;
+        padding: 60px 15px;
     }
-
-    .promo-banner h2 {
-        font-size: 34px;
-    }
-
-    .size-guide {
-        padding: 75px 0;
-    }
-
     .newsletter-form {
         flex-direction: column;
         gap: 10px;
     }
-
     .newsletter-form button {
         width: 100%;
         height: 50px;
     }
-
     .footer-main {
         grid-template-columns: 1fr;
-        gap: 45px;
-        padding-top: 60px;
-    }
-
-    .footer-bottom {
-        flex-direction: column;
-        justify-content: center;
-        gap: 8px;
-        padding: 25px 0;
+        gap: 35px;
+        padding-top: 50px;
         text-align: center;
     }
-
+    .footer-links {
+        align-items: center;
+    }
+    .social-links {
+        justify-content: center;
+    }
     .back-top {
         width: 40px;
         height: 40px;
         left: 15px;
         bottom: 15px;
+    }
+}
+
+@media (max-width: 380px) {
+    .products {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+    .nav-links {
+        font-size: 12px;
+        gap: 8px;
     }
 }
